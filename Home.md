@@ -7,10 +7,10 @@ The arduino part of openSimIO is meant to be compatible with any game or program
 Your plugin is expected to send a config to each arduino saying what pin should do what. When the arduino have recieved the config string it saves it in flash memmory so it remember it on power loss.
 The strong should look something like this:
 ```
-{1;2;D3,1,0;A2,5,3;}
+{1;2;0;D3,1,0;A2,5,3;}
 ```
 
-* ```{1;2;``` Header part: masterId followed by slaveId seperated by semicolon ;
+* ```{1;2;0;``` Header part: masterId followed by slaveId seperated by semicolon ; Third value is if we want to save this config to onboard flash in the arduino.
 * ```D3,1,0;``` Pin config: Pinname,pinMode,extraInfo; Pin name should be "arduino format" D3 or A12. pinMode is the number you find in iotypes.h for different behavior, extraInfo is an extra integer of information that can be used, with AI_FILTERED for example it is the deadband. Pin configs info is seperated with comma while each pin is seperated with a semicolon ;
 * ```;}``` end part: Make sure you have a semicolon ; at the end and close with semibracket }
 
