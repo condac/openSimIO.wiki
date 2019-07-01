@@ -28,3 +28,7 @@ Sending data sould be in pre scaled formats. for example if you want to control 
 {1;2;D3=0;D7=221;} 
 ```
 This string tells slave 2 on master 1 to set D3 to 0 and D7 to 221. (if D7 is set to PWM output)
+
+### Addressing multiplexed data
+Note: for future develeopment.
+If you need to address a subvalue that is multiplexed. one digital pin sould be named to identify the multiplexer and the pin inside the multiplexer should be added with a dot and number. For example if digital pin 5 have a multiplexer with 16 pins adressing should look someing like this D5.12
