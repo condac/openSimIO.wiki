@@ -1,5 +1,13 @@
 Welcome to the openSimIO wiki!
 
+## Installation
+* Download and unzip the latest release zip file with the x-plane plugin in your xplane plugins folder (X-Plane 11/Resources/plugins)
+* Create a config file (X-Plane 11/Resources/plugins/openSimIO/config.txt) (TODO create example config)
+* Download and install Arduino program if you do not have it. ( It is needed to compile and upload firmware to your arduino)
+* Download the latest source code in the master branch. There you find the iotest arduino project. 
+* Select the right arduino board and upload the program to your arduino. 
+
+
 ## How to interface with openSimIO
 The arduino part of openSimIO is meant to be compatible with any game or program, but you will have to write the plugin on the computer side yourself. There is a plugin for x-plane because it was the main function I needed. If you write a plugin yourself, please consider sharing it back so other might have use for it also. 
 
