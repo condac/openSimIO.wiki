@@ -8,6 +8,24 @@ An example config
 # 1.0.A0;4;0;500;100;900;sim/joystick/yoke_pitch_ratio;-1.0;1.0;0;
 
 /192.168.0.105 34555/ # this tells it to use ethernet for the moment
+
+# Digital output
+1.0.D13;129;0;0;0;0;sim/cockpit/switches/pitot_heat_on;0;1;0;
+
+
+# Servo test
+1.0.D8;132;0;1.0;0;0;sim/cockpit2/gauges/indicators/airspeed_kts_pilot;0;1;3;
+
+# PWM test
+1.0.D11;130;0;1.0;0;0;sim/cockpit2/gauges/indicators/airspeed_kts_pilot;0;1;3;
+
+# Rotary test
+1.0.D22;10;0;10.0;0;0;sim/cockpit/radios/com1_freq_hz;0;1;23; ## Extra pin not used it will always use pin+1 as extra
+
+# TM1637
+1.0.D2;135;0;1.0;0;0;sim/cockpit2/gauges/indicators/compass_heading_deg_mag;0;1;3;
+
+
 #sidroder
 1.0.A3;4;0;500;100;900;sim/joystick/yoke_heading_ratio;-1.0;1.0;0;
 
