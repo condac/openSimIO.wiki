@@ -105,3 +105,17 @@ xplaneExtra = 0 is linear behavior, xplaneExtra = 1..n exponential curve. 1 is s
 ## DI_3WAY 14 // TODO 3-way switch
 ## DI_3WAY_2 15 // 3 way switch with special function, uses 4 wires
 ## DO_TM1637_DEC 135 // Display decimal number
+
+## DI_4X4
+4x4 key matrix.
+
+Config parameters used: 
+* pinExtra
+* xplaneDataRef
+* xplaneMin
+* xplaneMax
+
+
+
+### Arduino side
+Arduino only send a integer 0-16 based on what button i pressed. Since this kind of key matrix can not handle 2 buttons at the same time this is enough. It is up to the plugin to handle the rest. 
