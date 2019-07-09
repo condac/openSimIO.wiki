@@ -14,12 +14,87 @@ Can reverse signal if reverse is set.
 Will transform the signal to xplaneMin and xplaneMax when input is 0 or 1
 
 
-## DI_INPUT_FLOATING 2
+## DI_INPUT_FLOATING 
+Digital input. Floating input without any pullup. 
+Config parameters used: 
+* Reverse
+* xplaneDataRef
+* xplaneMin
+* xplaneMax
+
+### Arduino side
+The signal is reversed inside the arduino because the most common way to use this function is with a button that pull the pin low when activated. Arduino will send
+### Plugin side
+Can reverse signal if reverse is set. 
+Will transform the signal to xplaneMin and xplaneMax when input is 0 or 1
+
 ## DI_INPUT_STEP 3 // Will step increase a value while holding the button presed
 ## DO_BOOL 129 // digital out 1 or 0
-## AI_RAW 4 // Use only with main flight control, this will most likely update every frame
-## AI_FILTER 5 // Use this, Noize and deadband filtered to avoid lot of communication spam. 
-## AI_OVERSAMPLE 6 // TODO // Read the value multiple times to fake higher resolution, for main flight controls that have limited use of potensoimeter
+## AI_RAW 4 
+Analog input. Not filtered. 
+Use only with main flight control, this will most likely update every frame.
+Config parameters used: 
+* Reverse
+* center
+* pinMin
+* pinMax
+* xplaneDataRef
+* xplaneMin
+* xplaneMax
+* extraInfo
+
+### Arduino side
+Reads the analog value and send it directly as it is. 
+On most common arduino boards this is a 10-bit value 0-1023. On Arduino Due this is a 12-bit value for more precision. 
+
+### Plugin side
+Reverse and transform the value from pinMin, pinMax and center to xplaneMin and xplaneMax. 
+ExtraInfo = 0 is linear behavior, extraInfo = 1..n exponential curve. 1 is slight curve, higher number is more curve. 
+
+## AI_FILTER 5 // 
+Analog input. Noise and deadband filtered to avoid lot of communication spam. 
+Preferred to use this on secondary things that can handle the loss in small precision .
+Config parameters used: 
+* pinExtra // TODO
+* Reverse
+* center
+* pinMin
+* pinMax
+* xplaneDataRef
+* xplaneMin
+* xplaneMax
+* xplaneExtra // TODO
+
+### Arduino side
+Reads the analog value and only update it if it moves more than the deadband set with pinExtra. 
+On most common arduino boards this is a 10-bit value 0-1023. On Arduino Due this is a 12-bit value for more precision. 
+
+### Plugin side
+Reverse and transform the value from pinMin, pinMax and center to xplaneMin and xplaneMax. 
+xplaneExtra = 0 is linear behavior, xplaneExtra = 1..n exponential curve. 1 is slight curve, higher number is more curve. 
+## AI_OVERSAMPLE 6 
+Analog input. Read the value multiple times to fake higher resolution, for main flight controls that have limited use of the analog range.
+WARNING, this is not guarantied to make things better, it depends on noise and conditions and the results will vary!
+Use only with main flight control, this will most likely update every frame.
+Config parameters used: 
+* pinExtra // TODO
+* Reverse
+* center
+* pinMin
+* pinMax
+* xplaneDataRef
+* xplaneMin
+* xplaneMax
+* xplaneExtra // TODO
+
+### Arduino side
+Reads the analog value 10 times and return the sum of all 10 readings .
+Returns value 0-10230. 
+
+### Plugin side
+Will always divide the input from arduino with 10 to compensate for the oversampling, it will do this in a int to float conversion so no values are lost. pinMin,pinMax still ranges 0.0-1023.0 to make it easy to switch modes without changing the calibration. 
+Reverse and transform the value from pinMin, pinMax and center to xplaneMin and xplaneMax. 
+xplaneExtra = 0 is linear behavior, xplaneExtra = 1..n exponential curve. 1 is slight curve, higher number is more curve. 
 ## AO_PWM 130 // TODO // Only on PWM pins
 ## AO_DAC 131 // TODO // Only on DUE boards
 ## AO_SERVO 132 // TODO
