@@ -111,11 +111,19 @@ xplaneExtra = 0 is linear behavior, xplaneExtra = 1..n exponential curve. 1 is s
 
 Config parameters used: 
 * pinExtra
+* reverse
+* center (push and hold mode)
 * xplaneDataRef
 * xplaneMin
 * xplaneMax
-
+* xplaneExtra
 
 
 ### Arduino side
 Arduino only send a integer 0-16 based on what button i pressed. Since this kind of key matrix can not handle 2 buttons at the same time this is enough. It is up to the plugin to handle the rest. 
+
+### Plugin side
+xplaneExtra is used to tell the simulator how the button will work.
+* 0: Push and release. When the button is pressed it will set 1, when released it will set back to 0.
+* 1: Toggle. When the button is pressed it will read the current value from xplane and invert it. No action on release.
+* 2: Push and hold. Will increase the value with the value specified in center while holding the button pressed.  
