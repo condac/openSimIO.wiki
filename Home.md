@@ -10,9 +10,9 @@ Welcome to the openSimIO wiki!
 
 ## Unusable pins
 Important to notice that if you are using an ethernet shield there are some pins that you can no longer use on your arduino. 
-pins that you can no use: 
-* Uno 4, 10, 11, 12, 13
-* Mega 4, 10, 50, 51, 52, 53
+pins that you can not use: 
+* Uno 4, 10, 11, 12, 13 (and if you use serial chain 0, 1)
+* Mega 4, 10, 50, 51, 52, 53 (and if you use serial chain 0, 1, 18, 19)
 
 
 ## How to interface with openSimIO
