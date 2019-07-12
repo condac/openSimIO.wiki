@@ -8,6 +8,13 @@ Welcome to the openSimIO wiki!
 * Select the right arduino board and upload the program to your arduino. 
 
 
+## Unusable pins
+Important to notice that if you are using an ethernet shield there are some pins that you can no longer use on your arduino. 
+pins that you can no use: 
+* Uno 4, 10, 11, 12, 13
+* Mega 4, 10, 50, 51, 52, 53
+
+
 ## How to interface with openSimIO
 The arduino part of openSimIO is meant to be compatible with any game or program, but you will have to write the plugin on the computer side yourself. There is a plugin for x-plane because it was the main function I needed. If you write a plugin yourself, please consider sharing it back so other might have use for it also. 
 
