@@ -1,3 +1,7 @@
+If you have an Arduino or arduino compatible board that is not tested yet you will need to create config for number of pins in boards.h 
+
+If you have tested or created config for a board please write an issue and share the details so we can include it. 
+
 ## Boards tested
 
 ### Uno
