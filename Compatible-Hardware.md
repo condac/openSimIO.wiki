@@ -17,6 +17,8 @@ Works with some issues:
 * Missing watchdog function
 * Have some freezing issue if serial chain is enabled and not connected. 
 
+### Leonardo
+Not recommended. 
 
 ## Extra hardware tested
 
