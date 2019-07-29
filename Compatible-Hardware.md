@@ -8,6 +8,8 @@ If you have tested or created config for a board please write an issue and share
 Works great. 
 ### Mega 2560
 Works great. 
+### Nano
+Works great.
 ### Due
 Works with some issues:
 * needs openSimIO version: v0.1.2 or newer
