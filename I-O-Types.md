@@ -29,7 +29,22 @@ Can reverse signal if reverse is set.
 Will transform the signal to xplaneMin and xplaneMax when input is 0 or 1
 
 ## DI_INPUT_STEP 3 // Will step increase a value while holding the button presed
-## DO_BOOL 129 // digital out 1 or 0
+
+## DO_BOOL
+digital out 1 or 0
+Config parameters used: 
+* Reverse
+* pinMin
+* pinMax
+* xplaneDataRef
+* xplaneMin
+* xplaneMax
+
+This will set the output if the dataref value is greater than (but not equal to) xplaneMin and turn it of again if the value is greater than (but not equal to) xplaneMax. So it will be on in the range between min and max. 
+
+You need to set pinMin to 0 and pinMax to 1 for normal operation. If you need to reverse set reverse to 1, (do not set min to 1).
+
+
 ## AI_RAW 4 
 Analog input. Not filtered. 
 Use only with main flight control, this will most likely update every frame.
