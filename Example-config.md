@@ -1,7 +1,7 @@
 An example config
 ```
 # Copy and rename this to config.txt
-# Hash tag is considered a comment, can only be in beginning of sentence
+# Hash tag is considered a comment
 # You must fill in all fields even if analog scales is not used by digital inputs etc...
 
 # masterId.slaveId.Pin;pinExtra;iomode;reverse;center;pinMin;pinMax;xplaneDataRef;xplaneCenter;xplaneMin;xplaneMax;xplaneExtra;
