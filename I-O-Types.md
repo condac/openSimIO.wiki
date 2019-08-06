@@ -1,6 +1,6 @@
 
 ## DI_INPUT_PULLUP 
-Digital input. Will set the pullup resistors built in into the arduino. 
+Digital input. Will set the pullup resistors built in into the arduino.  
 Config parameters used: 
 * Reverse
 * xplaneDataRef
@@ -8,14 +8,14 @@ Config parameters used:
 * xplaneMax
 
 ### Arduino side
-The signal is reversed inside the arduino because the most common way to use this function is with a button that pull the pin low when activated. Arduino will send
+The signal is reversed inside the arduino because the most common way to use this function is with a button that pull the pin low when activated. 
 ### Plugin side
-Can reverse signal if reverse is set. 
+Can reverse signal if reverse is set.  
 Will transform the signal to xplaneMin and xplaneMax when input is 0 or 1
 
 
 ## DI_INPUT_FLOATING 
-Digital input. Floating input without any pullup. 
+Digital input. Floating input without any pullup.  
 Config parameters used: 
 * Reverse
 * xplaneDataRef
@@ -23,7 +23,7 @@ Config parameters used:
 * xplaneMax
 
 ### Arduino side
-The signal is reversed inside the arduino because the most common way to use this function is with a button that pull the pin low when activated. Arduino will send
+The signal is reversed inside the arduino because the most common way to use this function is with a button that pull the pin low when activated. 
 ### Plugin side
 Can reverse signal if reverse is set. 
 Will transform the signal to xplaneMin and xplaneMax when input is 0 or 1
@@ -31,7 +31,7 @@ Will transform the signal to xplaneMin and xplaneMax when input is 0 or 1
 ## DI_INPUT_STEP 3 // Will step increase a value while holding the button presed
 
 ## DO_BOOL
-digital out 1 or 0
+Used for digital out HIGH LOW for example lights.  
 Config parameters used: 
 * Reverse
 * pinMin
@@ -47,7 +47,7 @@ You need to set pinMin to 0 and pinMax to 1 for normal operation. If you need to
 
 ## AI_RAW 4 
 Analog input. Not filtered. 
-Use only with main flight control, this will most likely update every frame.
+Use only with main flight control, this will most likely update every frame.  
 Config parameters used: 
 * Reverse
 * center
@@ -68,7 +68,7 @@ ExtraInfo = 0 is linear behavior, extraInfo = 1..n exponential curve. 1 is sligh
 
 ## AI_FILTER 5 // 
 Analog input. Noise and deadband filtered to avoid lot of communication spam. 
-Preferred to use this on secondary things that can handle the loss in small precision .
+Preferred to use this on secondary things that can handle the loss in small precision .  
 Config parameters used: 
 * pinExtra // TODO
 * Reverse
@@ -90,7 +90,7 @@ xplaneExtra = 0 is linear behavior, xplaneExtra = 1..n exponential curve. 1 is s
 ## AI_OVERSAMPLE 6 
 Analog input. Read the value multiple times to fake higher resolution, for main flight controls that have limited use of the analog range.
 WARNING, this is not guarantied to make things better, it depends on noise and conditions and the results will vary!
-Use only with main flight control, this will most likely update every frame.
+Use only with main flight control, this will most likely update every frame.  
 Config parameters used: 
 * pinExtra // TODO
 * Reverse
