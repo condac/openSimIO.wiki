@@ -10,7 +10,16 @@ An example config
 # 1.0.D5;0;DI_INPUT_PULLUP;0;0;0;1;sim/cockpit/switches/pitot_heat_on;0;0;1;0;
 # 1.0.A0;0;AI_RAW;0;500;100;900;sim/joystick/yoke_pitch_ratio;0.0;-1.0;1.0;0;
 
-/1;n;192.168.0.105 34555/ # this tells it to use ethernet
+
+#Select the right connection method:
+
+# Windows COM Port
+/1;s;\\.\COM1;
+# Linux port:
+#/1;s;/dev/ttyUSB0;
+
+# Ethernet
+#/1;n;192.168.0.105 34555/ # this tells it to use ethernet, make sure you comment out serial line above!
 
 
 # Set D13 to an output displaying the status of the pitot switch.
